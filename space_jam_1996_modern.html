@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b28">
+<title>SPACE JAM — Tune Squad HQ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--navy:#090b28;--blue:#132a75;--cyan:#40e6ff;--pink:#ff4eb8;--gold:#ffe35b;--white:#fffdf5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--navy);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button,a{font:inherit}button{cursor:pointer}.stars,.stars:before,.stars:after{position:fixed;inset:0;pointer-events:none;content:"";z-index:-1;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(1px 1px at 90px 80px,#8befff 98%,transparent),radial-gradient(1.5px 1.5px at 160px 140px,#fff 98%,transparent);background-size:210px 190px;opacity:.5}.stars:before{transform:translate(70px,50px);opacity:.45}.stars:after{transform:translate(130px,110px);opacity:.3}
+header{position:sticky;top:0;z-index:20;background:#090b28d9;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff20}.nav{max-width:1200px;margin:auto;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-family:'Barlow Condensed';font-size:1.65rem;font-weight:900;letter-spacing:1px;color:var(--gold);text-decoration:none;line-height:1}.brand span{color:var(--cyan)}nav{display:flex;gap:25px}nav a{color:#e7eaff;text-decoration:none;font-size:.86rem;font-weight:700}nav a:hover{color:var(--gold)}.menu{display:none;background:none;border:0;color:white;font-size:1.5rem}
+.hero{min-height:690px;max-width:1200px;margin:auto;padding:80px 5% 75px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;position:relative}.eyebrow{color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:3px;text-transform:uppercase}.hero h1{font:900 clamp(4rem,9vw,8.3rem)/.78 'Barlow Condensed';letter-spacing:-3px;margin:20px 0;text-transform:uppercase;text-shadow:5px 6px 0 #172e7c}.hero h1 em{font-style:normal;color:var(--gold);display:block}.hero p{max-width:510px;color:#d5dcff;line-height:1.7;font-size:1.05rem}.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}.btn{border:0;border-radius:999px;padding:14px 23px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.2s;letter-spacing:.2px}.btn:hover{transform:translateY(-4px) rotate(-1deg)}.primary{background:var(--gold);color:#10122e;box-shadow:0 5px 0 #b58c22}.secondary{border:1px solid #ffffff60;color:white;background:#ffffff10}.hero-art{min-height:440px;position:relative;display:grid;place-items:center}.planet{width:min(36vw,370px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 25%,#9df8ff 0 4%,#3287d8 23%,#193c9b 56%,#10104c 78%);box-shadow:inset -30px -28px 45px #050526,0 0 75px #3adfff66;position:relative;animation:float 5s ease-in-out infinite}.planet:before{content:"";position:absolute;width:145%;height:27%;border:16px solid #ff65c7;border-left-color:#ffb5e4;border-right-color:#a83a9b;border-radius:50%;left:-22%;top:39%;transform:rotate(-18deg);filter:drop-shadow(0 0 10px #ff4eb8)}.planet:after{content:"";position:absolute;inset:18%;border-radius:50%;background:repeating-linear-gradient(160deg,transparent 0 28px,#ffffff18 30px 34px);opacity:.7}.basketball{position:absolute;right:7%;top:5%;font-size:clamp(4rem,8vw,7rem);filter:drop-shadow(0 12px 12px #0008);animation:spin 12s linear infinite}.badge{position:absolute;bottom:12%;left:2%;background:var(--pink);color:#180d36;padding:13px 18px;font:900 1.1rem 'Barlow Condensed';transform:rotate(-8deg);box-shadow:5px 5px 0 #fff}.orbit{position:absolute;width:95%;height:65%;border:1px dashed #8eefff66;border-radius:50%;transform:rotate(-18deg)}
+@keyframes float{50%{transform:translateY(-16px)}}@keyframes spin{to{transform:rotate(360deg)}}
+.ticker{overflow:hidden;background:var(--gold);color:#11132c;padding:11px 0;font:900 1rem 'Barlow Condensed';letter-spacing:2px;white-space:nowrap}.ticker div{display:inline-block;animation:marquee 24s linear infinite}@keyframes marquee{to{transform:translateX(-50%)}}
+section{padding:90px 5%;max-width:1200px;margin:auto}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:35px}.section-head h2{font:900 clamp(2.8rem,6vw,5rem)/.9 'Barlow Condensed';margin:8px 0;text-transform:uppercase}.section-head p{color:#c3c9e9;max-width:420px;line-height:1.6;margin:0}.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.player{border:1px solid #ffffff22;border-radius:20px;padding:20px;background:linear-gradient(145deg,#1a2c70aa,#14143f);min-height:235px;position:relative;overflow:hidden;transition:.25s}.player:hover,.player:focus-visible{transform:translateY(-8px);border-color:var(--cyan);box-shadow:0 15px 35px #0005;outline:2px solid var(--cyan);outline-offset:3px}.player{cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}.player .tap-hint{display:inline-block;margin-top:7px;color:var(--gold);font-size:.75rem;font-weight:900;letter-spacing:1px}.player .emoji{font-size:4rem;display:block;filter:drop-shadow(0 8px 6px #0006);margin:8px 0 17px}.player h3{font:900 1.7rem 'Barlow Condensed';margin:0;text-transform:uppercase}.player small{color:var(--cyan);font-weight:800;letter-spacing:1px}.player p{font-size:.87rem;color:#cbd2f4;line-height:1.5}.player:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:#ffffff09;right:-30px;top:-30px}
+.callout{background:linear-gradient(110deg,#172c7d,#3d1c75);border:1px solid #ffffff25;border-radius:28px;padding:38px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;overflow:hidden}.callout h2{font:900 clamp(2.3rem,5vw,4rem)/.9 'Barlow Condensed';margin:0 0 12px}.callout p{color:#dce2ff;line-height:1.6;max-width:600px}.callout .bigball{font-size:7rem;animation:float 4s ease-in-out infinite}
+.game-wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.game-copy p{color:#cbd2f4;line-height:1.7}.court{height:330px;border-radius:22px;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#c76a34 0 45px,#b95c2e 45px 90px);border:7px solid #f7d8a0;box-shadow:inset 0 0 0 3px #fff7}.court:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#ffe5bb}.court:after{content:"";position:absolute;width:140px;height:140px;border:3px solid #ffe5bb;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}.hoop{position:absolute;right:28px;top:45px;width:70px;height:70px;border:7px solid #f5f5f5;border-bottom:0;border-radius:50% 50% 0 0;z-index:2}.hoop:after{content:"";position:absolute;top:56px;left:8px;width:42px;height:48px;border:2px solid #fff;border-top:0;clip-path:polygon(0 0,100% 0,80% 100%,20% 100%)}.ball{position:absolute;bottom:28px;left:14%;font-size:48px;border:0;background:none;z-index:3;transition:left .5s,bottom .5s;filter:drop-shadow(0 5px 3px #0005)}.score{position:absolute;left:18px;top:15px;background:#090b28d9;padding:8px 12px;border-radius:10px;font-weight:900;z-index:4}.game-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}.game-controls span{color:#dce2ff;font-size:.9rem}.game-message{color:var(--gold);font-weight:800;min-height:24px;margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.fact{padding:25px;border-radius:18px;background:#ffffff0b;border:1px solid #ffffff20}.fact b{display:block;color:var(--gold);font:900 2.5rem 'Barlow Condensed';margin-bottom:8px}.fact p{color:#cbd2f4;line-height:1.55;margin:0}
+footer{padding:35px 5%;border-top:1px solid #ffffff20;text-align:center;color:#aeb7df;font-size:.85rem}footer strong{color:var(--gold)}
+.modal{position:fixed;inset:0;background:#030416d9;display:none;place-items:center;padding:20px;z-index:40}.modal.open{display:grid}.modal-card{max-width:520px;width:100%;background:#141a4b;border:1px solid #ffffff30;border-radius:24px;padding:30px;position:relative;box-shadow:0 25px 80px #0009}.modal-card h2{font:900 2.7rem 'Barlow Condensed';margin:0 0 10px}.modal-card p{color:#d4daf7;line-height:1.6}.close{position:absolute;right:16px;top:12px;border:0;background:none;color:white;font-size:1.7rem}.quiz-options{display:grid;gap:10px;margin-top:20px}.quiz-options button{padding:12px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff0d;color:white;text-align:left}.quiz-options button:hover{border-color:var(--gold)}
+.character-modal .modal-card{max-width:620px;background:radial-gradient(circle at 90% 0%,#3a3280,#141a4b 55%)}
+.character-hero{display:flex;align-items:center;gap:20px;margin:12px 0 18px}
+.character-hero .portrait{font-size:5rem;filter:drop-shadow(0 10px 10px #0008)}
+.character-tag{display:inline-block;color:#11132c;background:var(--cyan);padding:5px 10px;border-radius:99px;font-size:.72rem;font-weight:900;letter-spacing:1px}
+.character-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.character-stats div{background:#ffffff10;border:1px solid #ffffff20;border-radius:13px;padding:12px}
+.character-stats b{display:block;color:var(--gold);font:900 1.25rem 'Barlow Condensed';margin-bottom:4px}
+.character-stats small{color:#d4daf7}
+.profile-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.profile-nav button{flex:1;justify-content:center}
+@media(max-width:560px){.character-stats{grid-template-columns:1fr 1fr}.character-hero .portrait{font-size:4rem}}
+
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding-top:60px}.hero p{margin:auto}.actions{justify-content:center}.hero-art{min-height:350px}.planet{width:260px}.section-head{display:block}.section-head p{margin-top:12px}.team-grid{grid-template-columns:repeat(2,1fr)}.game-wrap{grid-template-columns:1fr}.callout{grid-template-columns:1fr}.callout .bigball{display:none}}
+@media(max-width:560px){.nav{padding:13px 5%}.menu{display:block}nav{display:none;position:absolute;top:58px;left:0;right:0;background:#090b28;padding:20px 6%;flex-direction:column;border-bottom:1px solid #ffffff22}nav.show{display:flex}.hero{min-height:auto;padding:65px 6% 45px}.hero h1{font-size:4.5rem}.hero-art{min-height:290px}.planet{width:215px}.basketball{right:0}.badge{left:0}.team-grid{gap:10px}.player{padding:15px;min-height:220px}.player .emoji{font-size:3.2rem}.facts{grid-template-columns:1fr}.callout{padding:25px}.court{height:280px}section{padding:65px 6%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<header><div class="nav"><a class="brand" href="#home">SPACE <span>JAM</span> '96</a><button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button><nav id="navLinks"><a href="#squad">THE SQUAD</a><a href="#mission">THE MISSION</a><a href="#court">PLAY BALL</a><a href="#trivia">TRIVIA</a></nav></div></header>
+<main id="home">
+<section class="hero">
+ <div><div class="eyebrow">The galaxy's greatest game is back</div><h1>Welcome to <em>Space Jam!</em></h1><p>Big hoops. Bigger laughs. One wildly out-of-this-world basketball showdown. The Tune Squad needs you on the team — explore the crew, take the shot, and get ready to jam.</p><div class="actions"><a class="btn primary" href="#court">🏀 Take the shot</a><a class="btn secondary" href="#squad">Meet the squad ↘</a></div></div>
+ <div class="hero-art" aria-label="Illustration of a glowing blue planet with a pink ring and basketball"><div class="orbit"></div><div class="planet"></div><div class="basketball">🏀</div><div class="badge">TUNE SQUAD HQ</div></div>
+</section>
+<div class="ticker"><div>✦ TUNE SQUAD FOREVER &nbsp; ✦ BIG GAME ENERGY &nbsp; ✦ FROM THE COURT TO THE COSMOS &nbsp; ✦ LET'S JAM &nbsp; ✦ TUNE SQUAD FOREVER &nbsp; ✦ BIG GAME ENERGY &nbsp; ✦ FROM THE COURT TO THE COSMOS &nbsp; ✦ LET'S JAM &nbsp;</div></div>
+<section id="squad"><div class="section-head"><div><div class="eyebrow">Meet your starting lineup</div><h2>The Tune Squad</h2></div><p>A legendary crew of cartoon all-stars, brought together for one very important game. Pick your favorite player.</p></div>
+<div class="team-grid">
+ <button class="player character-card" data-character="bugs" aria-label="Meet Bugs Bunny"><span class="emoji">🐰</span><small>THE CAPTAIN</small><h3>Bugs Bunny</h3><p>Cool under pressure. Carrot-powered confidence. A natural-born leader.</p><span class="tap-hint">MEET BUGS →</span></button>
+ <button class="player character-card" data-character="daffy" aria-label="Meet Daffy Duck"><span class="emoji">🦆</span><small>THE WILDCARD</small><h3>Daffy Duck</h3><p>Big personality, bigger opinions. Always ready for the spotlight.</p><span class="tap-hint">MEET DAFFY →</span></button>
+ <button class="player character-card" data-character="jordan" aria-label="Meet Michael Jordan"><span class="emoji">🏀</span><small>THE LEGEND</small><h3>Michael Jordan</h3><p>The ultimate basketball superstar. When the game is on the line, he delivers.</p><span class="tap-hint">MEET MJ →</span></button>
+ <button class="player character-card" data-character="porky" aria-label="Meet Porky Pig"><span class="emoji">🐷</span><small>THE HEART</small><h3>Porky Pig</h3><p>A loyal teammate who proves that every player has a place on the court.</p><span class="tap-hint">MEET PORKY →</span></button>
+ <article class="player"><span class="emoji">🐱</span><small>THE DEFENDER</small><h3> Sylvester</h3><p>Persistent, determined, and always chasing the next big play.</p></article>
+ <button class="player character-card" data-character="tweety" aria-label="Meet Tweety"><span class="emoji">🐤</span><small>THE SPARK</small><h3>Tweety</h3><p>Small in size, huge in spirit. Never underestimate this little bird.</p><span class="tap-hint">MEET TWEETY →</span></button>
+ <article class="player"><span class="emoji">🦨</span><small>THE ROMANTIC</small><h3>Pepe Le Pew</h3><p>Brings dramatic flair and absolutely unforgettable entrance energy.</p></article>
+ <article class="player"><span class="emoji">🐦</span><small>THE MVP VIBE</small><h3>Lola Bunny</h3><p>Quick, confident, and seriously skilled. A force on the court.</p></article>
+</div></section>
+<section id="mission"><div class="callout"><div><div class="eyebrow">The story • The stakes • The slam</div><h2>One team. One shot. One big jam.</h2><p>When a group of alien theme-park misfits challenges the Looney Tunes to a basketball game, the fate of the Tune Squad's world hangs in the balance. Their plan? Recruit a basketball legend, rally the crew, and play the game of their lives.</p><a class="btn primary" href="#trivia">Test your Space Jam knowledge →</a></div><div class="bigball">🌌🏀</div></div></section>
+<section id="court"><div class="section-head"><div><div class="eyebrow">Your moment has arrived</div><h2>Take the shot!</h2></div><p>Tap the button to launch the ball. Can you sink a basket and put points on the board?</p></div>
+<div class="game-wrap"><div class="game-copy"><h3 style="font:900 2rem 'Barlow Condensed';margin:0">HOW TO PLAY</h3><p>Hit <strong>SHOOT</strong> and watch your ball fly. Every attempt is a new chance to score. Keep going until you become the court's MVP.</p><div class="game-controls"><button class="btn primary" id="shootBtn">🏀 SHOOT!</button><button class="btn secondary" id="resetBtn">Reset score</button></div><div class="game-message" id="gameMessage" aria-live="polite">The crowd is waiting. Make it count!</div></div>
+<div><div class="court"><div class="score">SCORE: <span id="score">0</span></div><div class="hoop"></div><button class="ball" id="ball" aria-label="Basketball">🏀</button></div></div></div></section>
+<section id="trivia"><div class="section-head"><div><div class="eyebrow">Tune Squad brain check</div><h2>Space Jam trivia</h2></div><p>Think you know your intergalactic basketball history? Take the mini quiz and find out.</p></div><div class="callout"><div><h2>Ready, player one?</h2><p>Three quick questions. No time-outs. Just pure Space Jam knowledge.</p><button class="btn primary" id="quizBtn">Start the quiz ✦</button></div><div class="bigball">🏆</div></div></section>
+<section><div class="facts"><div class="fact"><b>1996</b><p>The year the original Space Jam movie hit theaters and brought cartoon chaos to the basketball court.</p></div><div class="fact"><b>TOON POWER</b><p>A one-of-a-kind mix of live-action basketball and animated Looney Tunes mayhem.</p></div><div class="fact"><b>LET'S JAM</b><p>The spirit of the game: teamwork, imagination, and having a ridiculously good time.</p></div></div></section>
+</main>
+<footer><strong>SPACE JAM '96 — TUNE SQUAD HQ</strong><br>Made for fans of basketball, cartoons, and cosmic-sized fun. This is an unofficial fan-made tribute site.</footer>
+
+<div class="modal character-modal" id="characterModal" role="dialog" aria-modal="true" aria-labelledby="characterName">
+ <div class="modal-card">
+  <button class="close" id="closeCharacter" aria-label="Close character profile">×</button>
+  <div class="eyebrow">Tune Squad player file</div>
+  <div class="character-hero"><div class="portrait" id="characterEmoji">🐰</div><div><span class="character-tag" id="characterRole">THE CAPTAIN</span><h2 id="characterName">Bugs Bunny</h2></div></div>
+  <p id="characterBio"></p><div class="character-stats" id="characterStats"></div>
+  <div class="profile-nav"><button class="btn secondary" id="prevCharacter">← Previous</button><button class="btn primary" id="nextCharacter">Next player →</button></div>
+ </div>
+</div>
+
+<div class="modal" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><div class="modal-card"><button class="close" id="closeQuiz" aria-label="Close quiz">×</button><div class="eyebrow">Tune Squad trivia</div><h2 id="quizTitle">Question 1</h2><p id="quizQuestion"></p><div class="quiz-options" id="quizOptions"></div><p id="quizFeedback" aria-live="polite"></p></div></div>
+<script>
+
+const roster=[
+ {id:'bugs',name:'Bugs Bunny',emoji:'🐰',role:'THE CAPTAIN',bio:'The wisecracking rabbit with nerves of steel. Bugs keeps the team focused, stays cool under pressure, and always has one more trick up his sleeve.',stats:[['COURT IQ','99','Always has a plan'],['TEAM SPIRIT','100','Captain energy'],['SIGNATURE MOVE','Carrot','A classic choice']]},
+ {id:'daffy',name:'Daffy Duck',emoji:'🦆',role:'THE WILDCARD',bio:'Loud, dramatic, and absolutely convinced he deserves the spotlight. Daffy brings unpredictable energy to every play.',stats:[['CONFIDENCE','MAX','Never short on it'],['CHAOS','95','Expect the unexpected'],['SPECIALTY','Showtime','Make an entrance']]},
+ {id:'jordan',name:'Michael Jordan',emoji:'🏀',role:'THE LEGEND',bio:'The basketball superstar recruited to help the Tune Squad take on the Monstars. Cool-headed, competitive, and ready for the biggest game in the universe.',stats:[['CLUTCH','99','Big-game focus'],['LEADERSHIP','98','Leads by example'],['SPECIALTY','The dunk','Above the rim']]},
+ {id:'porky',name:'Porky Pig',emoji:'🐷',role:'THE HEART',bio:'A kind-hearted teammate who reminds the squad that courage is not about being the loudest player. Every member matters.',stats:[['LOYALTY','100','Always has your back'],['COURAGE','90','Shows up for the team'],['SIGNATURE','Teamwork','Together is better']]},
+ {id:'sylvester',name:'Sylvester',emoji:'🐱',role:'THE DEFENDER',bio:'Persistent and determined, Sylvester never gives up on a play. His energy is all about chasing the next opportunity.',stats:[['PERSISTENCE','100','Never quits'],['REFLEXES','88','Quick reactions'],['SPECIALTY','The chase','Full-court hustle']]},
+ {id:'tweety',name:'Tweety',emoji:'🐤',role:'THE SPARK',bio:'Small, clever, and full of confidence. Tweety proves that size has nothing to do with the size of your contribution.',stats:[['AGILITY','98','Hard to catch'],['WIT','96','Quick thinker'],['SPECIALTY','Surprise','Tiny but mighty']]},
+ {id:'pepe',name:'Pepe Le Pew',emoji:'🦨',role:'THE SHOWMAN',bio:'A theatrical personality who brings plenty of flair. On this team, his biggest contribution is making every entrance memorable.',stats:[['FLAIR','100','Dramatic by nature'],['CHARISMA','92','Big presence'],['SPECIALTY','The entrance','Unforgettable']]},
+ {id:'lola',name:'Lola Bunny',emoji:'🐦',role:'THE PLAYMAKER',bio:'Confident, quick, and seriously skilled. Lola is a standout player who lets her talent do the talking and brings sharp focus to the court.',stats:[['SKILL','99','All-around talent'],['FOCUS','98','Locked in'],['SPECIALTY','Fast break','Quick and clever']]}
+];
+let activeCharacter=0;
+const characterModal=document.getElementById('characterModal');
+function renderCharacter(){
+ const c=roster[activeCharacter];
+ document.getElementById('characterEmoji').textContent=c.emoji;
+ document.getElementById('characterRole').textContent=c.role;
+ document.getElementById('characterName').textContent=c.name;
+ document.getElementById('characterBio').textContent=c.bio;
+ const stats=document.getElementById('characterStats');stats.innerHTML='';
+ c.stats.forEach(s=>{const item=document.createElement('div');const b=document.createElement('b');b.textContent=s[1];const small=document.createElement('small');small.textContent=s[0]+' · '+s[2];item.append(b,small);stats.append(item);});
+}
+function openCharacter(id){activeCharacter=roster.findIndex(c=>c.id===id);renderCharacter();characterModal.classList.add('open');}
+document.querySelectorAll('.character-card').forEach(card=>card.addEventListener('click',()=>openCharacter(card.dataset.character)));
+document.getElementById('closeCharacter').addEventListener('click',()=>characterModal.classList.remove('open'));
+document.getElementById('prevCharacter').addEventListener('click',()=>{activeCharacter=(activeCharacter+roster.length-1)%roster.length;renderCharacter();});
+document.getElementById('nextCharacter').addEventListener('click',()=>{activeCharacter=(activeCharacter+1)%roster.length;renderCharacter();});
+characterModal.addEventListener('click',e=>{if(e.target===characterModal)characterModal.classList.remove('open');});
+
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('show'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('show')));
+let score=0,shots=0,busy=false;
+const ball=document.getElementById('ball'),scoreEl=document.getElementById('score'),message=document.getElementById('gameMessage');
+document.getElementById('shootBtn').addEventListener('click',()=>{
+ if(busy)return;busy=true;shots++;
+ const made=Math.random()>.42;
+ ball.style.left='78%';ball.style.bottom='68%';ball.style.transform='scale(.72) rotate(540deg)';
+ message.textContent='And the ball is in the air...';
+ setTimeout(()=>{
+  if(made){score+=2;message.textContent=['NOTHING BUT NET! +2 points!','SWISH! The crowd goes wild! +2','TUNE SQUAD MAGIC! +2 points!'][Math.floor(Math.random()*3)];}
+  else{message.textContent=['Off the rim! Next one is yours.','So close! Shake it off and shoot again.','The hoop says not today. Run it back!'][Math.floor(Math.random()*3)];}
+  scoreEl.textContent=score;ball.style.left='14%';ball.style.bottom='28%';ball.style.transform='';busy=false;
+ },650);
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{score=0;shots=0;scoreEl.textContent=score;message.textContent='Fresh court. Fresh start. You got this!';});
+const questions=[
+ {q:'What year was the original Space Jam released?',a:['1989','1996','2001'],correct:1,why:'That is right — Space Jam premiered in 1996!'},
+ {q:'Which basketball superstar teamed up with the Looney Tunes?',a:['Michael Jordan','Kobe Bryant','LeBron James'],correct:0,why:'Correct! Michael Jordan joined the Tune Squad.'},
+ {q:'What is the name of the cartoon team?',a:['The Galaxy Goons','The Tune Squad','The Hoop Troop'],correct:1,why:'You got it — the Tune Squad!'}
+];
+let qi=0,correct=0;
+const modal=document.getElementById('quizModal'),qTitle=document.getElementById('quizTitle'),qText=document.getElementById('quizQuestion'),opts=document.getElementById('quizOptions'),feedback=document.getElementById('quizFeedback');
+function showQuestion(){qTitle.textContent=`Question ${qi+1} of ${questions.length}`;qText.textContent=questions[qi].q;feedback.textContent='';opts.innerHTML='';questions[qi].a.forEach((answer,index)=>{const b=document.createElement('button');b.textContent=answer;b.addEventListener('click',()=>{[...opts.children].forEach(x=>x.disabled=true);if(index===questions[qi].correct){correct++;feedback.textContent=questions[qi].why;}else{feedback.textContent='Not quite! '+questions[qi].why;}const next=document.createElement('button');next.className='btn primary';next.style.marginTop='8px';next.textContent=qi===questions.length-1?'See my score':'Next question →';next.addEventListener('click',()=>{qi++;if(qi<questions.length)showQuestion();else{qTitle.textContent=`You scored ${correct}/${questions.length}!`;qText.textContent=correct===3?'MVP STATUS: LEGENDARY.':correct===2?'Solid game! You know your Space Jam.':'Time for a rewatch and a rematch!';opts.innerHTML='';const again=document.createElement('button');again.textContent='Play again';again.addEventListener('click',startQuiz);opts.append(again);}});opts.append(next);});opts.append(b);});}
+function startQuiz(){qi=0;correct=0;modal.classList.add('open');showQuestion();}
+document.getElementById('quizBtn').addEventListener('click',startQuiz);
+document.getElementById('closeQuiz').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');characterModal.classList.remove('open')}});
+</script>
+</body>
+</html>
